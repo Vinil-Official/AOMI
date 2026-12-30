@@ -5,6 +5,9 @@ import Footer from "../../Components/Footer";
 import "./globals.css";
 import AOSInit from "../../Components/AOSInit";
 import "aos/dist/aos.css";
+import SmoothScroll from "../../Components/SmoothScroll";
+import "lenis/dist/lenis.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <SmoothScroll/>
        <AOSInit />
         <Navbar />
 

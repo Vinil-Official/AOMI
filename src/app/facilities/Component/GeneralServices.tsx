@@ -1,0 +1,178 @@
+"use client";
+
+import Image from "next/image";
+import { Geist, Instrument_Serif } from "next/font/google";
+import { motion } from "motion/react";
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
+const geist = Geist({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+});
+
+const services = [
+  {
+    id: 1,
+    name: "Concierge",
+    description: "Assistance with bookings and recommendations.",
+    image: "/images/facilities/concierge.webp",
+    layout: "tall",
+  },
+  {
+    id: 2,
+    name: "Wheelchair Access",
+    description: "Accessible movement within the property.",
+    image: "/images/facilities/wheelchair.webp",
+    layout: "tall",
+  },
+  {
+    id: 3,
+    name: "Multilingual Staff",
+    description: "Assistance in multiple languages.",
+    image: "/images/facilities/staff.webp",
+    layout: "compact",
+  },
+  {
+    id: 4,
+    name: "Luggage Assistance",
+    description: "Support during arrival and departure.",
+    image: "/images/facilities/luggage.webp",
+    layout: "compact",
+  },
+  {
+    id: 5,
+    name: "Doctor on Call",
+    description: "Medical assistance when needed.",
+    image: "/images/facilities/doctor.webp",
+    layout: "tall",
+  },
+  {
+    id: 6,
+    name: "Ticket / Tour Assistance",
+    description: "Help arranging sightseeing and tours.",
+    image: "/images/facilities/travel.webp",
+    layout: "tall",
+  },
+  {
+    id: 7,
+    name: "Facilities for Guests with Disability",
+    description:
+      "Accessibility-focused guest facilities thoughtfully integrated across the property.",
+    image: "/images/facilities/accessibility.webp",
+    layout: "full",
+  },
+];
+
+export default function GeneralServices() {
+  return (
+    <section className="bg-[#eeecdf] px-6 py-16 text-[#16231c] md:px-12 lg:px-[72px] lg:py-24">
+      <div className="mx-auto max-w-[1650px]">
+
+        {/* Section Heading */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+          }}
+          className="mb-12 grid items-end gap-5 md:grid-cols-[1.4fr_1fr] lg:mb-16"
+        >
+          <div>
+            <p
+              className={`${geist.className} mb-4 text-[11px] uppercase tracking-[0.25em] text-[#B49A65]`}
+            >
+              ATTENTIVE CARE
+            </p>
+
+            <h2
+              className={`${instrumentSerif.className} text-[46px] leading-none md:text-[65px] lg:text-[76px]`}
+            >
+              General <span className="italic">Services</span>
+            </h2>
+          </div>
+
+          <p
+            className={`${geist.className} max-w-[450px] text-sm leading-relaxed text-[#62675d] lg:text-base`}
+          >
+            Seven dedicated guest services thoughtfully
+            arranged for effortless arrivals, accessibility,
+            and local discovery.
+          </p>
+        </motion.div>
+
+        {/* Services Grid */}
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          {services.map((item, index) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{
+                once: false,
+                amount: 0.15,
+              }}
+              transition={{
+                duration: 0.55,
+                delay: (index % 2) * 0.12,
+                ease: "easeOut",
+              }}
+              className={`group grid overflow-hidden border border-[#d6d4c8]/40 bg-[#f5f2e8] ${
+  item.layout === "full"
+    ? "min-h-[180px] grid-cols-[35%_1fr] md:col-span-2 md:grid-cols-[28%_1fr] lg:min-h-[220px]"
+    : "grid-cols-[38%_1fr]"
+}`}
+            >
+              {/* Left Side Image */}
+
+              <div className="relative min-h-full w-full overflow-hidden bg-[#d6d4c8]">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  sizes="(max-width: 767px) 38vw, 25vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              {/* Right Side Content */}
+
+              <div className="flex min-w-0 flex-col justify-center px-4 py-6 md:px-6 lg:px-8">
+
+                <p
+                  className={`${geist.className} mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#B49A65]`}
+                >
+                  {String(item.id).padStart(2, "0")} —{" "}
+                  {item.layout === "full"
+                    ? "ACCESSIBILITY"
+                    : "SERVICE"}
+                </p>
+
+                <h3
+                  className={`${instrumentSerif.className} text-[26px] leading-tight transition-colors duration-300 group-hover:text-[#94764b] lg:text-[36px]`}
+                >
+                  {item.name}
+                </h3>
+
+                <p
+                  className={`${geist.className} mt-3 max-w-[700px] text-xs leading-relaxed text-[#62675d] md:text-sm lg:text-base`}
+                >
+                  {item.description}
+                </p>
+
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

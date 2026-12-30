@@ -1,5 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { Geist, Instrument_Serif } from "next/font/google";
+import { motion } from "motion/react";
+
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -47,23 +51,60 @@ const classes = [
 ];
 
 export default function GridSection() {
+
   return (
     <section className="bg-[#eeecdf] px-6 py-12 md:px-12 lg:px-[72px]">
-      {/* <section className="bg-[#eeecdf] px-6 py-12 md:px-12 lg:px-[72px]"> */}
 
-  
-  <h2 data-aos="fade-up"
-   data-aos-duration="1000" className={`${geist.className} mb-12 text-center text-sm font-medium tracking-[0.25em] text-[#62675d]`}>
-    CURRENT CLASSES
-  </h2>
- 
+      {/* Section Heading */}
+
+      <motion.h2
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{
+          duration: 0.4,
+          ease: "easeOut",
+        }}
+        className={`${geist.className} mb-12 text-center text-sm font-medium tracking-[0.25em] text-[#62675d]`}
+      >
+        CURRENT CLASSES
+      </motion.h2>
+
+
+   
 
       <div className="mx-auto grid max-w-[1750px] grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-        {classes.map((item) => (
-          <article key={item.name} className="group">
-            
-            <div data-aos="fade-up"
-                 data-aos-duration="500" className="relative aspect-[5/6] w-full overflow-hidden rounded-md bg-[#d6d4c8]">
+
+        {classes.map((item, index) => (
+
+          <motion.article
+            key={item.name}
+            initial={{
+              opacity: 0,
+              y: 22,
+              scale: 0.98,
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+            }}
+            viewport={{
+              once: false,
+              amount: 0.15,
+            }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.15,
+              ease: "easeOut",
+            }}
+            className="group"
+          >
+
+           
+
+            <div className="relative aspect-[5/6] w-full overflow-hidden rounded-md bg-[#d6d4c8]">
+
               <Image
                 src={item.image}
                 alt={item.name}
@@ -71,25 +112,35 @@ export default function GridSection() {
                 sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
+
             </div>
 
+
             
-            <p  className={`${geist.className} mt-4 text-xs font-medium tracking-[0.2em] text-[#ac9059] md:text-xs`}>
+
+            <p className={`${geist.className} mt-4 text-xs font-medium tracking-[0.2em] text-[#ac9059] md:text-xs`}>
               {item.duration} · {item.price}
             </p>
 
-            
-            <h3  className={`${instrumentSerif.className} mt-4 text-2xl leading-tight text-[#16231c] xl:text-2xl`}>
+
+          
+
+            <h3 className={`${instrumentSerif.className} mt-4 text-2xl leading-tight text-[#16231c] xl:text-2xl`}>
               {item.name}
             </h3>
 
-            
-            <p  className={`${geist.className} mt-2 text-sm font-normal leading-relaxed text-[#62675d] md:text-xs`}>
+
+
+            <p className={`${geist.className} mt-2 text-sm font-normal leading-relaxed text-[#62675d] md:text-xs`}>
               {item.description}
             </p>
-          </article>
+
+          </motion.article>
+
         ))}
+
       </div>
+
     </section>
   );
 }

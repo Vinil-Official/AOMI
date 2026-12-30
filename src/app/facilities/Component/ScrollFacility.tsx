@@ -1,0 +1,598 @@
+"use client";
+
+import Image from "next/image";
+import { Geist, Instrument_Serif } from "next/font/google";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp"
+import SpaImg from "@/Resourse_Base/02_luxury_spa.webp"
+import RoomService from "@/Resourse_Base/03_room_service.webp"
+import ParkingImg from "@/Resourse_Base/04_secure_parking.webp"
+import DoctorImg  from "@/Resourse_Base/05_doctor_on_call.webp"
+import  CurrencyImg  from "@/Resourse_Base/06_currency_exchange.webp";
+import TravelImg  from "@/Resourse_Base/07_travel_desk.webp"
+import WheelchairImag from "@/Resourse_Base/08_wheelchair_access.webp"
+import AirportImg from "@/Resourse_Base/09_airport_shuttle.webp"
+import  LuggageImg  from "@/Resourse_Base/10_luggage_storage.webp";
+import HouseImg from "@/Resourse_Base/11_housekeeping.webp"
+
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
+const geist = Geist({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+});
+
+const facilities = [
+  {
+    id: 1,
+    name: "Infinity Swimming Pool",
+    description: "Enjoy peaceful swims and panoramic coastal views.",
+    image:PoolImg,
+  },
+  {
+    id: 2,
+    name: "Luxury Spa",
+    description:
+      "Relax with wellness treatments in a calm and comfortable environment.",
+    image: SpaImg,
+  },
+  {
+    id: 3,
+    name: "Room Service",
+    description:
+      "Enjoy meals, refreshments and assistance from your room.",
+    image: RoomService,
+  },
+  {
+    id: 4,
+    name: "Secure Parking",
+    description:
+      "Convenient and secure parking for guests arriving by vehicle.",
+    image:  ParkingImg,
+  },
+  {
+    id: 5,
+    name: "Doctor on Call",
+    description:
+      "Access medical assistance when required during your stay.",
+    image: DoctorImg,
+  },
+  {
+    id: 6,
+    name: "Currency Exchange",
+    description:
+      "Convenient currency exchange for international travellers.",
+    image:CurrencyImg ,
+  },
+  {
+    id: 7,
+    name: "Travel Desk",
+    description:
+      "Assistance with sightseeing, transportation and local travel arrangements.",
+    image: TravelImg ,
+  },
+  {
+    id: 8,
+    name: "Wheelchair Assistance",
+    description:
+      "Support for comfortable and accessible movement within the hotel.",
+    image: WheelchairImag,
+  },
+  {
+    id: 9,
+    name: "Airport Shuttle",
+    description: "Convenient airport pickup and drop-off services.",
+    image: AirportImg ,
+  },
+  {
+    id: 10,
+    name: "Luggage Storage",
+    description:
+      "Safely store belongings before check-in or after departure.",
+    image:LuggageImg ,
+  },
+  {
+    id: 11,
+    name: "Housekeeping",
+    description:
+      "Housekeeping assistance for a clean, fresh and comfortable room.",
+    image: HouseImg,
+  },
+];
+
+const formatNumber = (number: number) =>
+  String(number).padStart(2, "0");
+
+export default function FacilitiesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPinned, setIsPinned] = useState(false);
+
+  // Navbar height and scrolling speed
+  const topOffset = 80;
+  const scrollStep = 350;
+  const wheelCooldown = 350; // Milliseconds between wheel steps
+  const total = facilities.length;
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    const viewport = viewportRef.current;
+    const list = listRef.current;
+
+    if (!section || !sticky || !viewport || !list) return;
+
+    let animationFrame = 0;
+    let lastWheelTime = -Infinity;
+
+    // Normal Scroll Handler
+
+    function handleScroll() {
+      animationFrame = 0;
+
+      if (!section || !sticky || !viewport || !list) return;
+
+      const rect = section.getBoundingClientRect();
+
+      const scrollDistance =
+        section.offsetHeight - sticky.offsetHeight;
+
+      if (scrollDistance <= 0) {
+        setIsPinned(false);
+        list.style.setProperty("--list-y", "0px");
+        return;
+      }
+
+      setIsPinned(true);
+
+      const progress = Math.min(
+        Math.max(
+          (topOffset - rect.top) / scrollDistance,
+          0
+        ),
+        1
+      );
+
+      const position = progress * total;
+
+      const currentIndex = Math.min(
+        Math.floor(position),
+        total - 1
+      );
+
+      setActiveIndex(currentIndex);
+
+      const maxScroll = Math.max(
+        list.scrollHeight - viewport.clientHeight,
+        0
+      );
+
+      const listProgress = Math.min(
+        Math.max((position - 0.5) / (total - 1), 0),
+        1
+      );
+
+      const currentItem = list.children[
+        currentIndex
+      ] as HTMLElement;
+
+      if (!currentItem) return;
+
+      const minPosition =
+        currentItem.offsetTop +
+        currentItem.offsetHeight -
+        viewport.clientHeight;
+
+      const maxPosition = currentItem.offsetTop;
+
+      const translateY = Math.min(
+        Math.max(
+          Math.min(
+            Math.max(
+              listProgress * maxScroll,
+              minPosition
+            ),
+            maxPosition
+          ),
+          0
+        ),
+        maxScroll
+      );
+
+      list.style.setProperty(
+        "--list-y",
+        `${-translateY}px`
+      );
+    }
+
+
+    // One-by-One Wheel Scroll Handler
+
+    function handleWheel(event: WheelEvent) {
+      if (!section || !sticky) return;
+
+      if (
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.deltaY === 0 ||
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
+        !event.cancelable
+      ) {
+        return;
+      }
+
+      const scrollDistance =
+        section.offsetHeight - sticky.offsetHeight;
+
+      if (scrollDistance <= 0) return;
+
+      const start =
+        window.scrollY +
+        section.getBoundingClientRect().top -
+        topOffset;
+
+      const end = start + scrollDistance;
+
+      const currentY = window.scrollY;
+
+      const delta =
+        event.deltaY *
+        (event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+          ? window.innerHeight
+          : 1);
+
+      const direction = delta > 0 ? 1 : -1;
+
+      const enteringFromTop =
+        currentY < start &&
+        currentY + delta >= start;
+
+      const enteringFromBottom =
+        currentY > end &&
+        currentY + delta <= end;
+
+      const insideSection =
+        currentY >= start && currentY <= end;
+
+      // Normal scrolling outside the section
+
+      if (
+        !insideSection &&
+        !enteringFromTop &&
+        !enteringFromBottom
+      ) {
+        return;
+      }
+
+      const progress = Math.min(
+        Math.max(
+          (currentY - start) / scrollDistance,
+          0
+        ),
+        1
+      );
+
+      const currentIndex = Math.min(
+        Math.floor(progress * total),
+        total - 1
+      );
+
+      const now = performance.now();
+
+      // Scroll cooldown
+
+      if (now - lastWheelTime < wheelCooldown) {
+        event.preventDefault();
+        return;
+      }
+
+      // Release sticky section at first and last item
+
+      if (
+        insideSection &&
+        (
+          (currentIndex === total - 1 && direction === 1) ||
+          (currentIndex === 0 && direction === -1)
+        )
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      lastWheelTime = now;
+
+      const nextIndex = enteringFromTop
+        ? 0
+        : enteringFromBottom
+        ? total - 1
+        : Math.min(
+            Math.max(currentIndex + direction, 0),
+            total - 1
+          );
+
+      window.scrollTo({
+        top:
+          start +
+          ((nextIndex + 0.5) / total) * scrollDistance,
+        behavior: "instant",
+      });
+    }
+
+
+    // Request Animation Frame
+
+    function updateScroll() {
+      if (!animationFrame) {
+        animationFrame =
+          requestAnimationFrame(handleScroll);
+      }
+    }
+
+    handleScroll();
+
+
+    // Resize Observer
+
+    const observer = new ResizeObserver(updateScroll);
+
+    observer.observe(section);
+    observer.observe(sticky);
+    observer.observe(viewport);
+    observer.observe(list);
+
+
+    // Event Listeners
+
+    window.addEventListener("scroll", updateScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateScroll);
+
+    window.addEventListener("wheel", handleWheel, {
+      passive: false,
+    });
+
+
+    // Cleanup
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+
+      observer.disconnect();
+
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+      window.removeEventListener("wheel", handleWheel);
+    };
+
+  }, [topOffset, total, wheelCooldown]);
+
+  // Click facility name to update image and scroll position
+
+  function scrollToFacility(index: number) {
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+
+    if (!section || !sticky) return;
+
+    const scrollDistance =
+      section.offsetHeight - sticky.offsetHeight;
+
+    if (scrollDistance <= 0) {
+      setActiveIndex(index);
+      return;
+    }
+
+    const sectionTop =
+      window.scrollY +
+      section.getBoundingClientRect().top -
+      topOffset;
+
+    window.scrollTo({
+      top:
+        sectionTop +
+        ((index + 0.5) / total) * scrollDistance,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+
+  return (
+    <section
+      id="facilities"
+      ref={sectionRef}
+      style={
+        {
+          "--navbar-height": `${topOffset}px`,
+          "--scroll-distance": `${total * scrollStep}px`,
+        } as CSSProperties
+      }
+      className="relative h-[calc(100svh_-_var(--navbar-height)_+_var(--scroll-distance))] scroll-mt-[var(--navbar-height)] bg-[#eeecdf] text-[#16231c] [@media(max-height:450px)]:h-auto"
+    >
+      {/* Sticky Section */}
+
+      <div
+        ref={stickyRef}
+        className="sticky top-[var(--navbar-height)] mx-auto flex h-[calc(100svh_-_var(--navbar-height))] max-w-[1650px] flex-col px-6 py-8 md:px-12 lg:px-[72px] lg:py-12 [@media(max-height:650px)]:py-3 [@media(max-height:450px)]:static [@media(max-height:450px)]:h-auto"
+      >
+        {/* Section Heading */}
+
+        <div className="mb-8 grid items-end gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16 lg:mb-12 [@media(max-height:650px)]:mb-4">
+          <div>
+            <p
+              className={`${geist.className} mb-3 text-[10px] uppercase tracking-[0.25em] text-[#78866a]`}
+            >
+              CURATED EXPERIENCES
+            </p>
+
+            <h2
+              className={`${instrumentSerif.className} text-[48px] leading-none md:text-[65px] lg:text-[76px] [@media(max-height:650px)]:text-[40px]`}
+            >
+              Our <span className="italic">Facilities</span>
+            </h2>
+          </div>
+
+          <p
+            className={`${geist.className} max-w-[380px] text-sm leading-relaxed text-[#62675d] lg:text-base [@media(max-height:650px)]:hidden`}
+          >
+            Eleven signature facilities tailored for
+            restoration, seamless arrivals and unhurried
+            coastal living.
+          </p>
+        </div>
+
+        {/* Main Grid */}
+
+        <div className="grid min-h-0 flex-1 grid-rows-[45%_minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:grid-rows-1 lg:gap-16 [@media(max-height:450px)]:grid-rows-[auto_auto]">
+          {/* Left Side - Fixed Image */}
+
+          <div className="flex min-h-0 min-w-0 flex-col">
+            <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-[#d6d4c8] [@media(max-height:450px)]:aspect-[4/3] [@media(max-height:450px)]:flex-none">
+              {facilities.map((item, index) => (
+                <Image
+                  key={item.id}
+                  src={item.image}
+                  alt={item.name}
+                  aria-hidden={activeIndex !== index}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className={`absolute inset-0 object-cover transition-[opacity,transform] duration-300 ease-in-out motion-reduce:transform-none motion-reduce:transition-none ${
+                    activeIndex === index
+                      ? "z-10 scale-100 opacity-100"
+                      : "z-0 scale-105 opacity-0"
+                  }`}
+                />
+              ))}
+            </div>
+
+            {/* Image Caption */}
+
+            <div
+              className={`${geist.className} mt-4 flex items-center justify-between gap-3 text-[10px] uppercase tracking-[0.14em] text-[#78866a]`}
+            >
+              <span>
+                {formatNumber(activeIndex + 1)} —{" "}
+                {facilities[activeIndex].name}
+              </span>
+
+              <span className="shrink-0">
+                {formatNumber(activeIndex + 1)} /{" "}
+                {formatNumber(total)}
+              </span>
+            </div>
+          </div>
+
+          {/* Right Side - Facilities Scroll */}
+
+          <div
+            ref={viewportRef}
+            className="min-h-0 overflow-clip [@media(max-height:450px)]:overflow-visible"
+          >
+            <div
+              ref={listRef}
+              className="relative translate-y-[var(--list-y,0px)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none"
+            >
+              {facilities.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-current={
+                    activeIndex === index
+                      ? "step"
+                      : undefined
+                  }
+                  tabIndex={
+                    !isPinned || activeIndex === index
+                      ? 0
+                      : -1
+                  }
+                  onClick={() =>
+                    scrollToFacility(index)
+                  }
+                  onKeyDown={(event) => {
+                    let nextIndex = index;
+
+                    if (event.key === "ArrowDown") {
+                      nextIndex = Math.min(
+                        index + 1,
+                        total - 1
+                      );
+                    } else if (event.key === "ArrowUp") {
+                      nextIndex = Math.max(index - 1, 0);
+                    } else if (event.key === "Home") {
+                      nextIndex = 0;
+                    } else if (event.key === "End") {
+                      nextIndex = total - 1;
+                    } else {
+                      return;
+                    }
+
+                    event.preventDefault();
+                    scrollToFacility(nextIndex);
+
+                    (
+                      listRef.current?.children[
+                        nextIndex
+                      ] as HTMLElement
+                    )?.focus({ preventScroll: true });
+                  }}
+                  className="group block w-full cursor-pointer border-b border-[#d6d4c8] py-5 text-left focus-visible:outline-2 focus-visible:outline-[#b49a65] md:py-7 lg:py-8 [@media(max-height:650px)]:py-3"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    {/* Facility Name */}
+
+                    <h3
+                      className={`${instrumentSerif.className} text-[28px] leading-tight transition-colors duration-500 md:text-[36px] lg:text-[42px] [@media(max-height:650px)]:text-[26px] ${
+                        activeIndex === index
+                          ? "text-[#a48754]"
+                          : "text-[#16231c] group-hover:text-[#a48754]"
+                      }`}
+                    >
+                      {item.name}
+                    </h3>
+
+                    {/* Facility Number */}
+
+                    <span
+                      className={`${geist.className} text-[10px] tracking-widest text-[#78866a]`}
+                    >
+                      {formatNumber(item.id)}
+                    </span>
+                  </div>
+
+                  {/* Description */}
+
+                  <p
+                    className={`${geist.className} mt-2 max-w-[440px] text-xs leading-relaxed text-[#62675d] md:text-sm lg:text-base`}
+                  >
+                    {item.description}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

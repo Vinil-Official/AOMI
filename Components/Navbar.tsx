@@ -1,15 +1,15 @@
 "use client";
 
+import { label } from "motion/react-client";
 import Link from "next/link";
 import { useState } from "react";
 
 const navLinks = [
   { label: "Rooms", href: "/rooms" },
-  { label: "Menu", href: "/menu" },
-  { label: "Shop", href: "/shop" },
-  { label: "Events", href: "/events" },
-  { label: "Academy", href: "/academy" },
+   {label:"Facility", href:"facilities"},
+   {label:"Gallery",href:"/gallery"},
   { label: "Journal", href: "/journal" },
+  { label: "about us", href: "/about-us" },
 ];
 
 export default function Navbar() {

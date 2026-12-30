@@ -6,7 +6,7 @@ import CardSection from '../../../Components/CardSection';
 import { usePathname } from "next/navigation";
 import {shopProducts} from './ShopDB'
 
-export default function Rooms() {
+export default function Shop() {
   const pathname = usePathname();
   console.log(pathname)
   return (
