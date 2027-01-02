@@ -1,5 +1,6 @@
 import FacilityHeader from "./Component/FacilityHeader";
-import ScrollFacility from "./Component/ScrollFacility";
+// import ScrollFacility from "./Component/ScrollFacility";
+import ScrollFacility from "../../../Components/FacilitiesSection";
 import InclusiveFacilities from "./Component/InclusiveFacilities";
 import HighlightedAmenities from "./Component/HighlightedAmenities";
 import BasicAmenities from "./Component/BasicAmenities";

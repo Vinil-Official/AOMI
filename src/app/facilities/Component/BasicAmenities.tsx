@@ -17,6 +17,7 @@ import {
   Snowflake,
   Clock3,
 } from "lucide-react";
+import Section from "../../../../Components/Section";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -96,95 +97,97 @@ const amenities = [
 
 export default function BasicAmenities() {
   return (
-    <section className="bg-[#eeecdf] px-6 py-20 text-[#16231c] md:px-12 lg:px-[72px] lg:py-32">
-      <div className="mx-auto max-w-[1650px]">
+    <Section className="bg-[#eeecdf] py-12 text-[#16231c] lg:py-20">
 
-        {/* Section Heading */}
+      {/* Section Heading */}
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="grid items-end gap-5 border-b border-[#d6d4c8] pb-10 md:grid-cols-[1.5fr_1fr] lg:pb-12"
-        >
-          {/* Left Heading */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{
+          duration: 0.6,
+          ease: "easeOut",
+        }}
+        className="grid items-end gap-5 border-b border-[#d6d4c8] pb-10 md:grid-cols-[1.5fr_1fr] lg:pb-12"
+      >
+        {/* Left Heading */}
 
-          <div>
-            <p
-              className={`${geist.className} mb-4 text-[10px] uppercase tracking-[0.25em] text-[#B49A65]`}
-            >
-              EVERYDAY ESSENTIALS
-            </p>
-
-            <h2
-              className={`${instrumentSerif.className} text-[46px] leading-none md:text-[65px] lg:text-[76px]`}
-            >
-              Basic <span className="italic">Amenities</span>
-            </h2>
-          </div>
-
-          {/* Right Description */}
-
+        <div>
           <p
-            className={`${geist.className} max-w-[420px] text-sm leading-relaxed text-[#62675d] md:text-base`}
+            className={`${geist.className} mb-4 text-[10px] uppercase tracking-[0.25em] text-[#B49A65]`}
           >
-            Twelve dependable conveniences seamlessly
-            integrated across the property.
+            EVERYDAY ESSENTIALS
           </p>
-        </motion.div>
 
-        {/* Amenities Grid */}
-
-        <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16 lg:gap-y-14">
-          {amenities.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.article
-                key={item.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{
-                  duration: 0.5,
-                  delay: (index % 3) * 0.1,
-                  ease: "easeOut",
-                }}
-                className="group flex items-start gap-4"
-              >
-                {/* Icon */}
-
-                <div className="mt-1 shrink-0 text-[#B49A65]">
-                  <Icon
-                    size={20}
-                    strokeWidth={1.3}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
-
-                {/* Amenity Content */}
-
-                <div>
-                  <h3
-                    className={`${instrumentSerif.className} text-[25px] leading-tight transition-colors duration-300 group-hover:text-[#a48754] lg:text-[30px]`}
-                  >
-                    {item.name}
-                  </h3>
-
-                  <p
-                    className={`${geist.className} mt-2 max-w-[340px] text-sm leading-relaxed text-[#62675d]`}
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </motion.article>
-            );
-          })}
+          <h2
+            className={`${instrumentSerif.className} text-[46px] leading-none md:text-[65px] lg:text-[76px]`}
+          >
+            Basic <span className="italic">Amenities</span>
+          </h2>
         </div>
 
+        {/* Right Description */}
+
+        <p
+          className={`${geist.className} max-w-[420px] text-sm leading-relaxed text-[#62675d] md:text-base`}
+        >
+          Twelve dependable conveniences seamlessly
+          integrated across the property.
+        </p>
+      </motion.div>
+
+      {/* Amenities Grid */}
+
+      <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-16 lg:gap-y-14">
+        {amenities.map((item, index) => {
+          const Icon = item.icon;
+
+          return (
+            <motion.article
+              key={item.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: (index % 3) * 0.1,
+                ease: "easeOut",
+              }}
+              className="group flex items-start gap-4"
+            >
+              {/* Icon */}
+
+              <div className="mt-1 shrink-0 text-[#B49A65]">
+                <Icon
+                  size={20}
+                  strokeWidth={1.3}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+
+              {/* Amenity Content */}
+
+              <div>
+                <h3
+                  className={`${instrumentSerif.className} text-[25px] leading-tight transition-colors duration-300 group-hover:text-[#a48754] lg:text-[30px]`}
+                >
+                  {item.name}
+                </h3>
+
+                <p
+                  className={`${geist.className} mt-2 max-w-[340px] text-sm leading-relaxed text-[#62675d]`}
+                >
+                  {item.description}
+                </p>
+              </div>
+
+            </motion.article>
+          );
+        })}
       </div>
-    </section>
+
+    </Section>
   );
 }

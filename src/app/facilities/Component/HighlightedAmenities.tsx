@@ -3,6 +3,15 @@
 import Image from "next/image";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
+import Section from "../../../../Components/Section";
+import Gym from "@/Resourse_Base/gym.jpeg"
+import Room_service from "@/Resourse_Base/room_service.jpeg"
+import  shared_lounge from "@/Resourse_Base/shared_lounge.jpeg"
+import rooftop_bar from "@/Resourse_Base/rooftop_bar.jpeg"
+import Restaurent from "@/Resourse_Base/restaurant.jpeg"
+import Pool from "@/Resourse_Base/01_infinity_swimming_pool.webp"
+import Acom from "@/Resourse_Base/11_housekeeping.webp"
+
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -20,43 +29,43 @@ const amenities = [
     id: 1,
     name: "Gym",
     description: "Maintain your fitness routine.",
-    image: "/images/facilities/gym.webp",
+    image: Gym,
   },
   {
     id: 2,
     name: "Restaurant",
     description: "Discover local and international flavours.",
-    image: "/images/facilities/restaurant.webp",
+    image: Room_service,
   },
   {
     id: 3,
     name: "Room Service",
     description: "Enjoy convenient service from your room.",
-    image: "/images/facilities/room-service.webp",
+    image: shared_lounge,
   },
   {
     id: 4,
     name: "Shared Lounge",
     description: "A welcoming space to relax and unwind.",
-    image: "/images/facilities/lounge.webp",
+    image: rooftop_bar,
   },
   {
     id: 5,
     name: "Rooftop Bar",
     description: "Enjoy refreshing drinks with coastal views.",
-    image: "/images/facilities/rooftop-bar.webp",
+    image: Restaurent,
   },
   {
     id: 6,
     name: "Panoramic Pool",
     description: "Discover a peaceful poolside retreat.",
-    image: "/images/facilities/panoramic-pool.webp",
+    image: Pool,
   },
   {
     id: 7,
     name: "Canine-Friendly Accommodation",
     description: "Designed to make you and your dog feel at home.",
-    image: "/images/facilities/pet-friendly.webp",
+    image: Acom,
   },
 ];
 
@@ -283,7 +292,8 @@ if (stickyRef.current) {
   ref={stickyRef}
   className="sticky top-[80px] flex min-h-[calc(100svh-80px)] items-start bg-[#102018]"
 >
-       <div className="mx-auto my-auto flex w-full max-w-[1650px] flex-col px-6 py-8 md:px-12 lg:px-[72px]">
+       <Section className="my-auto w-full py-8">
+  <div className="flex w-full flex-col">
 
           {/* Section Header */}
 
@@ -401,8 +411,9 @@ if (stickyRef.current) {
               className="h-full w-full origin-left scale-x-[0.142857] bg-[#B49A65] will-change-transform"
             />
           </div>
-        </div>
-      </div>
-    </section>
+               </div>
+      </Section>
+    </div>
+  </section>
   );
 }

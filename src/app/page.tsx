@@ -1,69 +1,130 @@
-import Image from "next/image";
 
+
+import CinematicHotelPage from "./home/Component/CinematicHotelPage";
+import HeroSection from "./home/Component/HomeHeader";
+import TravelingImageSection from "./home/Component/TravelingImageSection";
+import CinematicImageExpand from "./home/Component/CinematicImageExpand";
+import DiningExperienceSection from "./home/Component/DiningExperienceSection";
+import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp";
+import SuiteImg from "@/Resourse_Base/11_housekeeping.webp";
+import DiningImg from "@/Resourse_Base/03_room_service.webp";
+import Luxury from "@/Resourse_Base/02_luxury_spa.webp"
+import AmenitiesSection from "./home/Component/AmenitiesSection";
+import HomeGallerySection from "./home/Component/HomeGallerySection";
+import HomeEnd from "./home/Component/FacilityEnd"
 export default function Home() {
+
+  const estateImage = SuiteImg;
+  const interiorImage = DiningImg;
+
+  const items = [
+  {
+    id: "01",
+    title: "Infinity Pool",
+    description:
+      "Unwind by the infinity pool, where panoramic coastal views and tranquil surroundings create the perfect setting for a refreshing swim or a peaceful afternoon under the open sky.",
+    image: PoolImg,
+  },
+  {
+    id: "02",
+    title: "Luxury Suites",
+    description:
+      "Discover thoughtfully designed spaces where elegant interiors, refined details, and exceptional comfort come together to create a relaxing retreat and a truly memorable stay.",
+    image: SuiteImg,
+  },
+  {
+    id: "03",
+    title: "Coastal Dining",
+    description:
+      "Embark on a delightful culinary journey inspired by coastal flavours, carefully selected ingredients, and timeless traditions, served in an inviting atmosphere designed for memorable dining experiences.",
+    image: DiningImg,
+  },
+  {
+    id: "04",
+    title: "Luxury Spa",
+    description:
+      "Escape the rhythm of everyday life and rediscover inner balance in a peaceful sanctuary dedicated to relaxation, rejuvenation, and the well-being of your body and mind.",
+    image: SuiteImg,
+  },
+  {
+    id: "05",
+    title: "Private Events",
+    description:
+      "Celebrate life's most meaningful moments in an elegant setting, where thoughtful hospitality, refined surroundings, and personalised experiences create lasting memories with the people who matter most.",
+    image: SuiteImg,
+  },
+];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative isolate">
+
+      {/* SECTION 01 — HOME HERO */}
+
+      <div className="sticky top-0 z-0">
+        <HeroSection />
+      </div>
+
+      <div
+        id="home-nav-start"
+        className="relative z-10 bg-[#eeecdf]"
+      >
+
+        {/* SCROLL IMAGE EXPAND TRANSITION */}
+
+       <CinematicImageExpand
+       image={interiorImage}
+       sourceSelector='[data-reveal-image="left"]'
+       navbarHeight={80}
+       holdDistance={1000}
+       scrollDistance={1100}
+       nextSection={
+      <TravelingImageSection
+      items={items}
+      scrollSpeed={1.5}
+    />
+
+
+  }
+>
+  <CinematicHotelPage
+    estateImage={estateImage}
+    interiorImage={interiorImage}
+  />
+</CinematicImageExpand>
+<DiningExperienceSection
+  featuredImage={DiningImg}
+  cellarImage={PoolImg}
+  terraceImage={ SuiteImg}
+  reserveHref="/reserve"
+/>
+<AmenitiesSection
+  images={{
+    pool: PoolImg,
+    dining: DiningImg,
+    rooftop: Luxury,
+    gym: SuiteImg,
+    roomService: DiningImg,
+    housekeeping: SuiteImg,
+  }}
+  backgroundImage={PoolImg}
+  facilitiesHref="/facilities"
+/>
+<HomeGallerySection
+  images={{
+    arrival: SuiteImg,
+    atrium:PoolImg ,
+    suite: SuiteImg,
+    pool: PoolImg,
+    dining: DiningImg,
+    lounge: DiningImg,
+  }}
+  galleryHref="/gallery"
+/>
+<HomeEnd backgroundImage={PoolImg}/>
+
+
+
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import Section from "../../../../Components/Section";
 import { useEffect, useRef, useState } from "react";
 import { Geist, Instrument_Serif } from "next/font/google";
 
@@ -307,138 +308,134 @@ export default function GalleryGrid() {
   }, [selectedImage]);
 
   return (
-    <section
+    <Section
       id="gallery-grid"
-      className="relative isolate overflow-x-clip bg-[#eeecdf] px-6 py-16 text-[#16231c] md:px-12 lg:px-[72px] lg:py-24"
+      className="isolate overflow-x-clip bg-[#eeecdf] py-16 text-[#16231c] lg:py-24"
     >
 
-      <div className="mx-auto max-w-[1450px]">
+      {/* Section Heading */}
 
-        {/* Section Heading */}
+      <motion.div
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, y: 25 }
+        }
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.7,
+          ease: "easeOut",
+        }}
+        className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]"
+      >
 
-        <motion.div
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 25 }
-          }
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.15 }}
-          transition={{
-            duration: reduceMotion ? 0 : 0.7,
-            ease: "easeOut",
-          }}
-          className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]"
-        >
+        <div>
 
-          <div>
+          <div className="mb-5 flex items-center gap-3">
 
-            <div className="mb-5 flex items-center gap-3">
-
-              <span className="h-px w-7 bg-[#B49A65]" />
-
-              <p
-                className={`${geist.className} text-[10px] font-medium tracking-[0.25em] text-[#B49A65]`}
-              >
-                CURATED INDEX
-              </p>
-
-            </div>
-
-            <h2
-              className={`${instrumentSerif.className} text-[40px] leading-[1.05] md:text-[54px] lg:text-[65px]`}
-            >
-              Enjoy an unforgettable stay
-
-              <span className="block italic">
-                with coastal charm
-              </span>
-
-            </h2>
-
-          </div>
-
-          <div className="max-w-[400px] lg:ml-auto lg:text-right">
+            <span className="h-px w-7 bg-[#B49A65]" />
 
             <p
-              className={`${geist.className} text-sm leading-relaxed text-[#62675d]`}
+              className={`${geist.className} text-[10px] font-medium tracking-[0.25em] text-[#B49A65]`}
             >
-              Select any photograph to open the full-screen viewer,
-              or filter by space across the resort.
+              CURATED INDEX
             </p>
 
-            <Link
-              href="/facilities"
-              className={`${geist.className} mt-5 inline-flex items-center gap-3 text-[10px] font-medium tracking-[0.2em] transition-colors hover:text-[#B49A65]`}
-            >
-              VIEW ALL FACILITIES
-              <span>↗</span>
-            </Link>
-
           </div>
 
-        </motion.div>
-
-        {/* Gallery Filters */}
-
-        <div id="gallery-chapters" className="relative z-10 mt-12 flex scroll-mt-24 flex-wrap items-center justify-between gap-5 border-y border-[#d6d4c8] py-4">
-
-          <div className="flex flex-wrap items-center gap-2">
-
-            {filters.map((filter) => (
-
-              <button
-                key={filter}
-                type="button"
-                aria-pressed={activeFilter === filter}
-                onClick={() => setActiveFilter(filter)}
-                className={`${geist.className} px-4 py-3 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 ${
-                  activeFilter === filter
-                    ? "bg-[#12231b] text-[#f5f2e8]"
-                    : "bg-[#f5f3e8] text-[#62675d] hover:bg-[#dedbcd]"
-                }`}
-              >
-                {filter}
-              </button>
-
-            ))}
-
-          </div>
-
-          {/* Image Count */}
-
-          <p
-            aria-live="polite"
-            className={`${geist.className} text-[10px] tracking-[0.2em] text-[#62675d]`}
+          <h2
+            className={`${instrumentSerif.className} text-[40px] leading-[1.05] md:text-[54px] lg:text-[65px]`}
           >
-            {String(filteredItems.length).padStart(2, "0")}{" "}
-            PHOTOGRAPHS
-          </p>
+            Enjoy an unforgettable stay
+
+            <span className="block italic">
+              with coastal charm
+            </span>
+
+          </h2>
 
         </div>
 
-        {/* Animated Gallery Mosaic Grid */}
+        <div className="max-w-[400px] lg:ml-auto lg:text-right">
 
-        <div
-          className={`mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 ${
-            isMosaic
-              ? "lg:grid-cols-12 lg:grid-rows-[clamp(170px,17vw,235px)_clamp(240px,25vw,360px)_clamp(210px,22vw,310px)]"
-              : "lg:grid-cols-3"
-          }`}
-        >
+          <p
+            className={`${geist.className} text-sm leading-relaxed text-[#62675d]`}
+          >
+            Select any photograph to open the full-screen viewer,
+            or filter by space across the resort.
+          </p>
 
-          {filteredItems.map((item) => (
+          <Link
+            href="/facilities"
+            className={`${geist.className} mt-5 inline-flex items-center gap-3 text-[10px] font-medium tracking-[0.2em] transition-colors hover:text-[#B49A65]`}
+          >
+            VIEW ALL FACILITIES
+            <span>↗</span>
+          </Link>
 
-            <GalleryCard
-              key={item.id}
-              item={item}
-              isMosaic={isMosaic}
-              onOpen={setSelectedImage}
-            />
+        </div>
+
+      </motion.div>
+
+      {/* Gallery Filters */}
+
+      <div id="gallery-chapters" className="relative z-10 mt-12 flex scroll-mt-24 flex-wrap items-center justify-between gap-5 border-y border-[#d6d4c8] py-4">
+
+        <div className="flex flex-wrap items-center gap-2">
+
+          {filters.map((filter) => (
+
+            <button
+              key={filter}
+              type="button"
+              aria-pressed={activeFilter === filter}
+              onClick={() => setActiveFilter(filter)}
+              className={`${geist.className} px-4 py-3 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 ${
+                activeFilter === filter
+                  ? "bg-[#12231b] text-[#f5f2e8]"
+                  : "bg-[#f5f3e8] text-[#62675d] hover:bg-[#dedbcd]"
+              }`}
+            >
+              {filter}
+            </button>
 
           ))}
 
         </div>
+
+        {/* Image Count */}
+
+        <p
+          aria-live="polite"
+          className={`${geist.className} text-[10px] tracking-[0.2em] text-[#62675d]`}
+        >
+          {String(filteredItems.length).padStart(2, "0")}{" "}
+          PHOTOGRAPHS
+        </p>
+
+      </div>
+
+      {/* Animated Gallery Mosaic Grid */}
+
+      <div
+        className={`mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 ${
+          isMosaic
+            ? "lg:grid-cols-12 lg:grid-rows-[clamp(170px,17vw,235px)_clamp(240px,25vw,360px)_clamp(210px,22vw,310px)]"
+            : "lg:grid-cols-3"
+        }`}
+      >
+
+        {filteredItems.map((item) => (
+
+          <GalleryCard
+            key={item.id}
+            item={item}
+            isMosaic={isMosaic}
+            onOpen={setSelectedImage}
+          />
+
+        ))}
 
       </div>
 
@@ -502,6 +499,6 @@ export default function GalleryGrid() {
 
       </dialog>
 
-    </section>
+    </Section>
   );
 }

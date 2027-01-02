@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { motion, type Variants } from "motion/react";
+import Section from "../../../../Components/Section";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -131,70 +132,62 @@ export default function FacilityHeader({
 
       {/* Introduction Section */}
 
-      <section className="bg-[#eeecdf] px-6 py-20 text-[#16231c] md:px-12 md:py-28 lg:px-[80px] lg:py-36">
+     <Section className="bg-[#eeecdf] py-20 text-[#16231c] md:py-28 lg:py-36">
 
-        <div className="mx-auto grid max-w-[1600px] items-start gap-8 md:grid-cols-[55%_1fr] md:gap-12 lg:gap-20">
+  <div className="grid items-start gap-8 md:grid-cols-[55%_1fr] md:gap-12 lg:gap-20">
 
-          {/* Left Side */}
+    {/* Left Side */}
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
+    >
+      <motion.p
+        variants={fadeUp}
+        className={`${geist.className} mb-5 text-xs uppercase tracking-[0.25em] text-[#94764b]`}
+      >
+        BEYOND HOSPITALITY
+      </motion.p>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-          >
+      <motion.h2
+        variants={fadeUp}
+        className={`${instrumentSerif.className} text-[42px] leading-[1.05] md:text-[58px] lg:text-[72px]`}
+      >
+        Every comfort,
 
-            <motion.p
-              variants={fadeUp}
-              className={`${geist.className} mb-5 text-xs uppercase tracking-[0.25em] text-[#94764b]`}
-            >
-              BEYOND HOSPITALITY
-            </motion.p>
+        <span className="block italic">
+          thoughtfully considered.
+        </span>
+      </motion.h2>
+    </motion.div>
 
-            <motion.h2
-              variants={fadeUp}
-              className={`${instrumentSerif.className} text-[42px] leading-[1.05] md:text-[58px] lg:text-[72px]`}
-            >
-              Every comfort,
+    {/* Right Side */}
+    <motion.div
+      variants={containerVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
+      className={`${geist.className} max-w-[480px] space-y-6 pt-3 text-[16px] leading-relaxed text-[#62675d] lg:pt-8 lg:text-[18px]`}
+    >
+      <motion.p variants={fadeUp}>
+        True luxury lies in the freedom to simply be.
+        At The Beach Bay, every facility is designed to
+        support quiet relaxation, seamless accessibility,
+        and everyday convenience where coastal moments meet.
+      </motion.p>
 
-              <span className="block italic">
-                thoughtfully considered.
-              </span>
-            </motion.h2>
+      <motion.p variants={fadeUp}>
+        From serene swims overlooking the horizon to
+        attentive round-the-clock assistance, each
+        detail has been arranged to make your coastal
+        stay effortless and memorable.
+      </motion.p>
+    </motion.div>
 
-          </motion.div>
+  </div>
 
-
-          {/* Right Side */}
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.2 }}
-            className={`${geist.className} max-w-[480px] space-y-6 pt-3 text-[16px] leading-relaxed text-[#62675d] lg:pt-8 lg:text-[18px]`}
-          >
-
-            <motion.p variants={fadeUp}>
-              True luxury lies in the freedom to simply be.
-              At The Beach Bay, every facility is designed to
-              support quiet relaxation, seamless accessibility,
-              and everyday convenience where coastal
-              moments meet.
-            </motion.p>
-
-            <motion.p variants={fadeUp}>
-              From serene swims overlooking the horizon to
-              attentive round-the-clock assistance, each
-              detail has been arranged to make your coastal
-              stay effortless and memorable.
-            </motion.p>
-
-          </motion.div>
-
-        </div>
-
-      </section>
+</Section>
     </>
   );
 }

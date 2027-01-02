@@ -19,6 +19,8 @@ import WheelchairImag from "@/Resourse_Base/08_wheelchair_access.webp"
 import AirportImg from "@/Resourse_Base/09_airport_shuttle.webp"
 import  LuggageImg  from "@/Resourse_Base/10_luggage_storage.webp";
 import HouseImg from "@/Resourse_Base/11_housekeeping.webp"
+import SectionHandle from "../../../../Components/Section";
+
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -140,83 +142,89 @@ export default function FacilitiesSection() {
 
     // Normal Scroll Handler
 
-    function handleScroll() {
-      animationFrame = 0;
+  function handleScroll() {
+  animationFrame = 0;
 
-      if (!section || !sticky || !viewport || !list) return;
+  if (!section || !sticky || !viewport || !list) return;
 
-      const rect = section.getBoundingClientRect();
+  const rect = section.getBoundingClientRect();
 
-      const scrollDistance =
-        section.offsetHeight - sticky.offsetHeight;
+  const scrollDistance =
+    section.offsetHeight - sticky.offsetHeight;
 
-      if (scrollDistance <= 0) {
-        setIsPinned(false);
-        list.style.setProperty("--list-y", "0px");
-        return;
-      }
+  if (scrollDistance <= 0) {
+    setIsPinned(false);
+    viewport.scrollTop = 0;
+    return;
+  }
 
-      setIsPinned(true);
+  setIsPinned(true);
 
-      const progress = Math.min(
+  const progress = Math.min(
+    Math.max(
+      (topOffset - rect.top) / scrollDistance,
+      0
+    ),
+    1
+  );
+
+  const position = progress * total;
+
+  const currentIndex = Math.min(
+    Math.floor(position),
+    total - 1
+  );
+
+  // Active Image
+
+  setActiveIndex(currentIndex);
+
+  // Right Side Scroll Distance
+
+  const maxScroll = Math.max(
+    viewport.scrollHeight - viewport.clientHeight,
+    0
+  );
+
+  const currentItem = list.children[
+    currentIndex
+  ] as HTMLElement | undefined;
+
+  if (!currentItem) return;
+
+  const listProgress = Math.min(
+    Math.max(
+      (position - 0.5) / (total - 1),
+      0
+    ),
+    1
+  );
+
+  const minPosition =
+    currentItem.offsetTop +
+    currentItem.offsetHeight -
+    viewport.clientHeight;
+
+  const maxPosition = currentItem.offsetTop;
+
+  const scrollPosition = Math.min(
+    Math.max(
+      Math.min(
         Math.max(
-          (topOffset - rect.top) / scrollDistance,
-          0
+          listProgress * maxScroll,
+          minPosition
         ),
-        1
-      );
+        maxPosition
+      ),
+      0
+    ),
+    maxScroll
+  );
 
-      const position = progress * total;
+  // Update Right Side List Scroll
 
-      const currentIndex = Math.min(
-        Math.floor(position),
-        total - 1
-      );
-
-      setActiveIndex(currentIndex);
-
-      const maxScroll = Math.max(
-        list.scrollHeight - viewport.clientHeight,
-        0
-      );
-
-      const listProgress = Math.min(
-        Math.max((position - 0.5) / (total - 1), 0),
-        1
-      );
-
-      const currentItem = list.children[
-        currentIndex
-      ] as HTMLElement;
-
-      if (!currentItem) return;
-
-      const minPosition =
-        currentItem.offsetTop +
-        currentItem.offsetHeight -
-        viewport.clientHeight;
-
-      const maxPosition = currentItem.offsetTop;
-
-      const translateY = Math.min(
-        Math.max(
-          Math.min(
-            Math.max(
-              listProgress * maxScroll,
-              minPosition
-            ),
-            maxPosition
-          ),
-          0
-        ),
-        maxScroll
-      );
-
-      list.style.setProperty(
-        "--list-y",
-        `${-translateY}px`
-      );
-    }
+  viewport.scrollTop = scrollPosition;
+}
 
 
     // One-by-One Wheel Scroll Handler
@@ -431,10 +439,18 @@ export default function FacilitiesSection() {
     >
       {/* Sticky Section */}
 
-      <div
+      {/* <div
         ref={stickyRef}
         className="sticky top-[var(--navbar-height)] mx-auto flex h-[calc(100svh_-_var(--navbar-height))] max-w-[1650px] flex-col px-6 py-8 md:px-12 lg:px-[72px] lg:py-12 [@media(max-height:650px)]:py-3 [@media(max-height:450px)]:static [@media(max-height:450px)]:h-auto"
-      >
+      > */}
+      <div
+  ref={stickyRef}
+  className="sticky top-[var(--navbar-height)] flex h-[calc(100svh_-_var(--navbar-height))] flex-col py-8 lg:py-12 [@media(max-height:650px)]:py-3 [@media(max-height:450px)]:static [@media(max-height:450px)]:h-auto"
+>
+  <SectionHandle
+    width="wide"
+    className="min-h-0 flex-1 [&>div]:flex [&>div]:min-h-0 [&>div]:flex-col"
+  >
         {/* Section Heading */}
 
         <div className="mb-8 grid items-end gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16 lg:mb-12 [@media(max-height:650px)]:mb-4">
@@ -504,14 +520,19 @@ export default function FacilitiesSection() {
 
           {/* Right Side - Facilities Scroll */}
 
-          <div
+          {/* <div
             ref={viewportRef}
             className="min-h-0 overflow-clip [@media(max-height:450px)]:overflow-visible"
-          >
-            <div
-              ref={listRef}
-              className="relative translate-y-[var(--list-y,0px)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none"
-            >
+          > */}
+          <div
+  ref={viewportRef}
+  className="h-full min-h-0 overflow-hidden scroll-auto [@media(max-height:450px)]:h-auto [@media(max-height:450px)]:overflow-visible"
+>
+            {/* <div
+  ref={listRef}
+  className="relative translate-y-[var(--list-y,0px)] transition-transform duration-300 ease-out will-change-transform motion-reduce:transition-none"
+> */}
+<div ref={listRef} className="relative w-full">
               {facilities.map((item, index) => (
                 <button
                   key={item.id}
@@ -592,6 +613,7 @@ export default function FacilitiesSection() {
             </div>
           </div>
         </div>
+        </SectionHandle>
       </div>
     </section>
   );

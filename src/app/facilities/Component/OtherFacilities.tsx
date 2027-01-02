@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { motion } from "motion/react";
+import Section from "../../../../Components/Section";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",
@@ -16,8 +17,9 @@ const geist = Geist({
 
 export default function OtherFacilities() {
   return (
-    <section className="bg-[#f5f2e8] px-6 py-12 text-[#16231c] md:px-12 lg:px-[72px] lg:py-20">
-      <div className="mx-auto grid max-w-[1650px] items-center gap-8 md:grid-cols-[32%_1fr] lg:gap-12">
+    <Section className="bg-[#f5f2e8] py-12 text-[#16231c] lg:py-20">
+
+      <div className="grid items-center gap-8 md:grid-cols-[32%_1fr] lg:gap-12">
 
         {/* Left Side - Image */}
 
@@ -73,6 +75,7 @@ export default function OtherFacilities() {
         </motion.div>
 
       </div>
-    </section>
+
+    </Section>
   );
 }

@@ -1,13 +1,9 @@
-"use client"
+"use client";
 
-import UHeader from '../../../Components/UHeader'
-import CardSection from '../../../Components/CardSection';
-import { usePathname } from "next/navigation";
-import {journalData}  from "../journal/JournalDB"
+import UHeader from "../../../Components/UHeader";
+import JournalCards from "./Components/JournalCards";
 
-export default function Rooms() {
-  const pathname = usePathname();
-  console.log(pathname)
+export default function Journal() {
   return (
     <>
       <UHeader
@@ -16,8 +12,8 @@ export default function Rooms() {
         title="Journal"
         description="Rituals, design notes and the botanicals behind the menu, written by the people who pour every day."
       />
-      <CardSection pathname={pathname} products={journalData}/>
-      
+
+      <JournalCards />
     </>
   );
 }

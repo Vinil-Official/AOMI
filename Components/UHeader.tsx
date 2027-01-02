@@ -55,7 +55,7 @@ export default function Header({
   return (
     // <section className="relative h-[500px] bg-[#102018]/80 w-full overflow-hidden md:h-[550px] lg:h-[450px]">
 
-     <section className="relative h-[500px] w-full overflow-hidden md:h-[550px] lg:h-[450px] before:absolute before:inset-0 before:z-10 before:bg-[#102018]/60 before:content-[''] before:pointer-events-none">
+     <section className="relative h-[500px] w-full overflow-hidden md:h-[650px] lg:h-[600px] before:absolute before:inset-0 before:z-10 before:bg-[#102018]/60 before:content-[''] before:pointer-events-none">
 
   {/* Background Video */}
   <motion.video
