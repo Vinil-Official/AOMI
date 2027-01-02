@@ -1,7 +1,8 @@
 import GalleryHeader from "./Component/GalleryHeader";
-import GalleryBg from "../../Resourse_Base/AboutHeader.webp";
+
 import GalleryGrid from "./Component/GalleryGrid";
 export default function GalleryPage() {
+  const GalleryBg = "/Resourse_Base/AboutHeader.webp";
   return (
     <main>
 

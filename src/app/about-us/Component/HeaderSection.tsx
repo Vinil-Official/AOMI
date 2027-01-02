@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, type Variants } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import HeaderImg from "@/Resourse_Base/AboutHeader.webp";
+const HeaderImg = "/Resourse_Base/AboutHeader.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

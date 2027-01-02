@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import Experience1 from "@/Resourse_Base/Experience1.webp"
-import Experience2 from "@/Resourse_Base/Experience2.webp"
-import Experience3 from "@/Resourse_Base/Experience3.webp"
-import Experience4 from "@/Resourse_Base/Experience4.webp"
+const Experience1 = "/Resourse_Base/Experience1.webp";
+const Experience2 = "/Resourse_Base/Experience2.webp";
+const Experience3 = "/Resourse_Base/Experience3.webp";
+const Experience4 = "/Resourse_Base/Experience4.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

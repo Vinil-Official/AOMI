@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import  Philosopher  from "../../../Resourse_Base/PHILOSOPHY.webp";
+
+const Philosopher = "/Resourse_Base/PHILOSOPHY.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

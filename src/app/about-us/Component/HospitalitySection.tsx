@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { motion, type Variants } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import Hospitality1 from "@/Resourse_Base/Hospitality1.webp"
-import Hospitality2 from "@/Resourse_Base/Hospitality2.webp"
-import Hospitality3 from "@/Resourse_Base/Hospitality3.webp"
+const Hospitality1 = "/Resourse_Base/Hospitality1.webp";
+const Hospitality2 = "/Resourse_Base/Hospitality2.webp";
+const Hospitality3 = "/Resourse_Base/Hospitality3.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

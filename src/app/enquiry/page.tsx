@@ -11,7 +11,16 @@ export default function Reserve(){
             title="Reserve"
             description="Matcha sets, hand finished ceramics and candles that follow the day. A piece of the green house, wrapped to go."
           />
-          <ReserveSection/>
+          <ReserveSection
+          contact={{
+    address: "Your Hotel Address",
+    phones: ["Your Reservation Number"],
+    email: "Your Hotel Email",
+    checkIn: "2:00 PM",
+    deskLabel: "24/7 DESK",
+    mapLabel: "SAHANA CASTLE",
+  }}
+          />
         </>
          
     );

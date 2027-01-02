@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { motion, type Variants } from "motion/react";
-import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp"
-import DiningImg from "@/Resourse_Base/11_housekeeping.webp"
-import WelcomeImg from "@/Resourse_Base/Welcome_Drink.webp"
-import ResturentImg from "@/Resourse_Base/AboutHeader.webp"
+const PoolImg = "/Resourse_Base/01_infinity_swimming_pool.webp";
+const DiningImg = "/Resourse_Base/11_housekeeping.webp";
+const WelcomeImg = "/Resourse_Base/Welcome_Drink.webp";
+const ResturentImg = "/Resourse_Base/AboutHeader.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

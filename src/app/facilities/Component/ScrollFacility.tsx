@@ -8,17 +8,17 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp"
-import SpaImg from "@/Resourse_Base/02_luxury_spa.webp"
-import RoomService from "@/Resourse_Base/03_room_service.webp"
-import ParkingImg from "@/Resourse_Base/04_secure_parking.webp"
-import DoctorImg  from "@/Resourse_Base/05_doctor_on_call.webp"
-import  CurrencyImg  from "@/Resourse_Base/06_currency_exchange.webp";
-import TravelImg  from "@/Resourse_Base/07_travel_desk.webp"
-import WheelchairImag from "@/Resourse_Base/08_wheelchair_access.webp"
-import AirportImg from "@/Resourse_Base/09_airport_shuttle.webp"
-import  LuggageImg  from "@/Resourse_Base/10_luggage_storage.webp";
-import HouseImg from "@/Resourse_Base/11_housekeeping.webp"
+const PoolImg = "/Resourse_Base/01_infinity_swimming_pool.webp";
+const SpaImg = "/Resourse_Base/02_luxury_spa.webp";
+const RoomService = "/Resourse_Base/03_room_service.webp";
+const ParkingImg = "/Resourse_Base/04_secure_parking.webp";
+const DoctorImg = "/Resourse_Base/05_doctor_on_call.webp";
+const CurrencyImg = "/Resourse_Base/06_currency_exchange.webp";
+const TravelImg = "/Resourse_Base/07_travel_desk.webp";
+const WheelchairImag = "/Resourse_Base/08_wheelchair_access.webp";
+const AirportImg = "/Resourse_Base/09_airport_shuttle.webp";
+const LuggageImg = "/Resourse_Base/10_luggage_storage.webp";
+const HouseImg = "/Resourse_Base/11_housekeeping.webp";
 import SectionHandle from "../../../../Components/Section";
 
 

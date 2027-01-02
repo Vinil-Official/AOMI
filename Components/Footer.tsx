@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import footerBg from "../src/Resourse_Base/Footer-Bg.webp"
+import footerBg from "../public/Resourse_Base/Footer-Bg.webp"
 import { motion } from "motion/react";
 
 const pages = [

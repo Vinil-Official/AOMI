@@ -5,14 +5,18 @@ import HeroSection from "./home/Component/HomeHeader";
 import TravelingImageSection from "./home/Component/TravelingImageSection";
 import CinematicImageExpand from "./home/Component/CinematicImageExpand";
 import DiningExperienceSection from "./home/Component/DiningExperienceSection";
-import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp";
-import SuiteImg from "@/Resourse_Base/11_housekeeping.webp";
-import DiningImg from "@/Resourse_Base/03_room_service.webp";
-import Luxury from "@/Resourse_Base/02_luxury_spa.webp"
+// import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp";
+// import SuiteImg from "@/Resourse_Base/11_housekeeping.webp";
+// import DiningImg from "@/Resourse_Base/03_room_service.webp";
+// import Luxury from "@/Resourse_Base/02_luxury_spa.webp"
 import AmenitiesSection from "./home/Component/AmenitiesSection";
 import HomeGallerySection from "./home/Component/HomeGallerySection";
 import HomeEnd from "./home/Component/FacilityEnd"
 export default function Home() {
+  const PoolImg = "/Resourse_Base/01_infinity_swimming_pool.webp";
+const SuiteImg = "/Resourse_Base/11_housekeeping.webp";
+const DiningImg = "/Resourse_Base/03_room_service.webp";
+const Luxury = "/Resourse_Base/02_luxury_spa.webp";
 
   const estateImage = SuiteImg;
   const interiorImage = DiningImg;

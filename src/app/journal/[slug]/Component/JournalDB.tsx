@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
-import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp";
-import SuiteImg from "@/Resourse_Base/11_housekeeping.webp";
+const PoolImg = "/Resourse_Base/01_infinity_swimming_pool.webp";
+const SuiteImg = "/Resourse_Base/11_housekeeping.webp";
 
 // Journal Base Type
 

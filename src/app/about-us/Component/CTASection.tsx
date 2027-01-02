@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, type Variants } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import AboutEnd from "@/Resourse_Base/AboutEnd.webp";
+const AboutEnd = "/Resourse_Base/AboutEnd.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

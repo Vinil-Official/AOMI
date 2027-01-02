@@ -4,13 +4,13 @@ import Image from "next/image";
 import { Geist, Instrument_Serif } from "next/font/google";
 import { motion } from "motion/react";
 import Section from "../../../../Components/Section";
-import Gym from "@/Resourse_Base/gym.jpeg"
-import Room_service from "@/Resourse_Base/room_service.jpeg"
-import  shared_lounge from "@/Resourse_Base/shared_lounge.jpeg"
-import rooftop_bar from "@/Resourse_Base/rooftop_bar.jpeg"
-import Restaurent from "@/Resourse_Base/restaurant.jpeg"
-import Pool from "@/Resourse_Base/01_infinity_swimming_pool.webp"
-import Acom from "@/Resourse_Base/11_housekeeping.webp"
+const Gym = "/Resourse_Base/gym.jpeg";
+const Room_service = "/Resourse_Base/room_service.jpeg";
+const shared_lounge = "/Resourse_Base/shared_lounge.jpeg";
+const rooftop_bar = "/Resourse_Base/rooftop_bar.jpeg";
+const Restaurent = "/Resourse_Base/restaurant.jpeg";
+const Pool = "/Resourse_Base/01_infinity_swimming_pool.webp";
+const Acom = "/Resourse_Base/11_housekeeping.webp";
 
 
 const instrumentSerif = Instrument_Serif({

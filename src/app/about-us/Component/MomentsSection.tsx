@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Geist, Instrument_Serif } from "next/font/google";
-import Day from "@/Resourse_Base/Day.webp"
-import Night from "@/Resourse_Base/Night.webp"
+const Day = "/Resourse_Base/Day.webp";
+const Night = "/Resourse_Base/Night.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

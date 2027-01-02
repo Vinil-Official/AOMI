@@ -6,7 +6,7 @@ import { Geist, Instrument_Serif } from "next/font/google";
 import { motion } from "motion/react";
 
 import Section from "../../../../../Components/Section";
-import PoolImg from "@/Resourse_Base/01_infinity_swimming_pool.webp";
+const PoolImg = "/Resourse_Base/01_infinity_swimming_pool.webp";
 
 const instrumentSerif = Instrument_Serif({
   weight: "400",

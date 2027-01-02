@@ -116,8 +116,10 @@ export default function Navbar() {
   </nav>
 
   {/* RIGHT — Reserve */}
- <div className="hidden min-w-0 flex-1 items-center justify-end lg:flex ">
-  <Link href="/enquiry">
+ <div className="hidden min-w-0 flex-1 items-center justify-end lg:flex "
+  
+ >
+  <Link href="/enquiry/#enquiry-form">
     <span className="flex h-[40px] w-[153px] items-center justify-center bg-[#BFA16D]! text-[#102018]! font-sans text-[15px] font-medium tracking-[0.25em] transition-colors duration-300 hover:bg-[#D3B77E]!">
       RESERVE
     </span>

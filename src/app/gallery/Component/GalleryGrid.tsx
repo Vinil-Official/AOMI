@@ -51,7 +51,8 @@ const galleryItems: GalleryItem[] = [
     title: "Oceanfront Infinity Pool",
     subtitle: "POOL & HORIZON",
     category: "Pool & Architecture",
-    image: "/images/gallery/infinity-pool.webp",
+    image: "/Resourse_Base/FacilityEnd.webp",
+    
     layout:
       "lg:col-start-1 lg:col-span-4 lg:row-start-1 lg:row-span-2",
     x: -38,
@@ -63,7 +64,7 @@ const galleryItems: GalleryItem[] = [
     title: "Coastal Tasting Table",
     subtitle: "CULINARY STORIES",
     category: "Dining & Bar",
-    image: "/images/gallery/coastal-dining.webp",
+    image: "/Resourse_Base/Day.webp",
     layout:
       "lg:col-start-5 lg:col-span-4 lg:row-start-1",
     x: 0,
@@ -75,7 +76,7 @@ const galleryItems: GalleryItem[] = [
     title: "The Reception Pavilion",
     subtitle: "ARRIVAL SANCTUARY",
     category: "Pool & Architecture",
-    image: "/images/gallery/reception.webp",
+    image: "/Resourse_Base/FacilityEnd.webp",
     layout:
       "lg:col-start-5 lg:col-span-4 lg:row-start-2",
     x: 0,
@@ -87,7 +88,7 @@ const galleryItems: GalleryItem[] = [
     title: "Rooftop Sunset Lounge",
     subtitle: "TWILIGHT TERRACE",
     category: "Dining & Bar",
-    image: "/images/gallery/rooftop.webp",
+    image: "/Resourse_Base/Hospitality1.webp",
     layout:
       "lg:col-start-9 lg:col-span-4 lg:row-start-1 lg:row-span-2",
     x: 38,
@@ -99,7 +100,7 @@ const galleryItems: GalleryItem[] = [
     title: "Oceanfront Event Pavilion",
     subtitle: "CELEBRATIONS & GATHERINGS",
     category: "Suites & Events",
-    image: "/images/gallery/events.webp",
+    image: "/Resourse_Base/Night.webp",
     layout:
       "lg:col-start-1 lg:col-span-7 lg:row-start-3",
     x: -28,
@@ -111,7 +112,7 @@ const galleryItems: GalleryItem[] = [
     title: "Sea-View Suites",
     subtitle: "PRIVATE QUARTERS",
     category: "Suites & Events",
-    image: "/images/gallery/suites.webp",
+    image: "/Resourse_Base/restaurant.jpeg",
     layout:
       "lg:col-start-8 lg:col-span-5 lg:row-start-3",
     x: 28,
